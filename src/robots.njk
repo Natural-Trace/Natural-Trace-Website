@@ -13,6 +13,25 @@ Disallow: /
 User-agent: *
 Allow: /
 Disallow: /admin/
+{# WordPress pagination and feed URLs, retired with the old site in August 2026.
+   Search Console kept finding more of them (16 404s in September, 37 by late
+   November) because /page/N/ and /feed/ are unbounded: a redirect rule per URL
+   never catches up, and GitHub Pages cannot pattern-match a redirect. Blocking
+   the patterns stops the crawl, and they age out of the 404 report.
+
+   Every pattern is anchored to a retired WordPress prefix (/tag/, /category/,
+   a year) or names a WordPress-only path, so none can reach a live page. In
+   particular, /insights/page/2/ (the real Insights pager) and /feed.xml (the
+   site feed) are untouched, and the base /tag/x/ and /2025/05/22/ redirect
+   stubs stay crawlable so their redirects keep working. Google reads * as any
+   run of characters, slashes included. -#}
+Disallow: /tag/*/page/
+Disallow: /tag/*/feed/
+Disallow: /category/*/page/
+Disallow: /category/*/feed/
+Disallow: /20*/page/
+Disallow: /comments/feed/
+Disallow: /wp-content/plugins/
 
 {# Two groups, because "AI crawlers" is two different things with opposite
     risks. See the comments on allow_answer_engines and allow_ai_training in
