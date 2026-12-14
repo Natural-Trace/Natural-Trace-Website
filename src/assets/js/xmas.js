@@ -113,11 +113,15 @@
 
   var W = 0, H = 0, flakes = [], sleighW = 220, sleighH = 53, band = null;
   var flight = { x: 0, wait: 0 };
-  var flakeRGB = dark ? '255,255,255' : '23,72,45';
-  /* On a pale top a flake is darker than the page, so it lowers contrast for
-     dark text instead of raising it, and the muted grey labels have little to
-     spare: at .22 a flake under the scan page label took it to 3.6:1. */
-  var maxA = dark ? 0.34 : 0.12;
+  /* Flakes are white everywhere. On a pale top they were pine first, and a
+     pine flake is darker than the page, so it lowers contrast for dark text:
+     under the scan page's grey label one took it to 3.6:1, and at a lower
+     alpha still to 4.46. A white flake can only lighten what is behind it,
+     so over dark text on a pale ground it can never cost contrast, at any
+     alpha. It shows because the top of a pale section is tinted pine.
+     On the dark tops the .34 cap is the measured one (see themes.css). */
+  var flakeRGB = '255,255,255';
+  var maxA = dark ? 0.34 : 0.9;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 

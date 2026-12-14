@@ -296,14 +296,24 @@ html[data-theme="xmas"] .hero.hero-lab::after{
 html[data-theme="xmas"] main > section:first-of-type:not(.hero-lab):not(.faq-page-hero):not(.compat-section){
   /* The fade ends at a fixed depth, not a percentage. At 80% of the section
      an article page, whose first section is the whole article, stayed tinted
-     for thousands of pixels. */
-  background:linear-gradient(180deg,rgba(24,72,46,.26) 0,rgba(24,72,46,.11) 9rem,var(--offwhite) 26rem) !important;
+     for thousands of pixels.
+     The trailing var(--offwhite) is a solid base layer, and it matters: the
+     wash is translucent, and without a base whatever is behind the section
+     shows through. On /scan/ that is the full-page Natural Trace mark, which
+     darkened the grey label under it to 4.46:1. */
+  background:linear-gradient(180deg,rgba(24,72,46,.26) 0,rgba(24,72,46,.11) 9rem,var(--offwhite) 26rem),var(--offwhite) !important;
   /* Sage as text is 4.68:1 on plain off-white (brand-standard.md) and any
      green under it pushes it below 4.5: the audit caught the article byline,
      the back links, body links and the active careers tab at 4.1-4.4. The
      brand already has the answer, --sage-ink, the text partner of sage.
      Scoped to this section so the rest of the page is unchanged. */
   --sage:var(--sage-ink);
+}
+/* The scan page is the exception to the stepped band: its content is a card
+   with its own 7.5rem top margin, so the first line sits inside what would
+   be the strong band and the grey label measured 3.6:1. Flat light wash. */
+html[data-theme="xmas"] .page-scan main > section:first-of-type:not(.hero-lab):not(.faq-page-hero):not(.compat-section){
+  background:linear-gradient(180deg,rgba(24,72,46,.11),var(--offwhite) 26rem),var(--offwhite) !important;
 }
 /* #0E2A1B against white is 16.9:1 */
 html[data-theme="xmas"] .faq-page-hero{background:#0E2A1B}
@@ -332,7 +342,10 @@ html[data-theme="xmas"]{--dark:#0E2A1B;--charcoal:#0F2A1C}
 
 /* The three places styles.css writes navy as a literal rather than a token. */
 html[data-theme="xmas"] .howitworks.howitworks-photo{
-  background-image:linear-gradient(rgba(15,42,28,.74),rgba(15,42,28,.74)),var(--why-bg);
+  /* .82, not the .74 navy used: pine is lighter than navy at the same alpha,
+     and the gold "Why We Exist" label came out at exactly 4.50:1 over the
+     brightest part of the photograph. */
+  background-image:linear-gradient(rgba(15,42,28,.82),rgba(15,42,28,.82)),var(--why-bg);
 }
 html[data-theme="xmas"] .scan-label{background:rgba(14,42,27,.78)}
 html[data-theme="xmas"] .challenge-media::after{
