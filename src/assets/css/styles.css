@@ -1083,6 +1083,11 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.75);padding:4rem 0 2re
 
 /* Insights */
 .insights-listing{padding:8rem 0 4rem}
+/* The tag archives (/insights/tag/...) open on .insights-hero, which had no
+   rule at all, so "Back to Insights" and the Tagged label sat under the fixed
+   navigation. Found 14 Dec 2026 while theming every top section. Same top
+   clearance as the index; the list section below carries its own spacing. */
+.insights-hero{padding:8rem 0 1rem}
 .insights-header{text-align:center;margin-bottom:3rem}
 .insights-header .section-label{display:block;font-size:.82rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:.55rem}
 .insights-header h1{font-family:'Montserrat',sans-serif;font-size:clamp(2rem,5vw,3.2rem);color:var(--dark);margin-bottom:.75rem}
