@@ -786,6 +786,8 @@ collections:
             - {label: "Title", name: "title", widget: "string"}
             - {label: "One-line description", name: "tagline", widget: "string"}
             - {label: "Intro paragraph", name: "intro", widget: "text"}
+            - {label: "NaturalCloud website address", name: "site_url", widget: "string", required: false, hint: "The full address of the NaturalCloud site, starting https://. A second button appears next to the main one and opens it in a new tab. Leave empty and the button does not show."}
+            - {label: "NaturalCloud website button text", name: "site_label", widget: "string", required: false, hint: "What the button says, for example Visit NaturalCloud. Only used when the address above is filled in."}
             - {label: "Product photograph", name: "image", widget: "image", required: false, hint: "Landscape. Shown instead of the logo panel when set; clear it to go back to the logo. NaturalCloud has none yet, which is why its page still shows the mark."}
             - {label: "Photograph description", name: "image_alt", widget: "string", required: false, hint: "What is in the picture, for anyone using a screen reader. Only needed if a photograph is set."}
             - label: "Photograph: which part to keep"

@@ -4,6 +4,8 @@ hero:
   title: "NaturalCloud™"
   tagline: "Authentication Data That Works for Your Business"
   intro: "NaturalCloud™ is the digital platform that securely stores authentication records and NaturalDetect™ test results, giving companies a centralized view of verification activity across their supply chain."
+  site_url: "https://cloud.natural-trace.com"
+  site_label: "Visit NaturalCloud"
   # Empty on purpose. NaturalCloud's imagery is a video Kirsty is having made,
   # and a stand-in photograph would be worse than the mark. Put a path here
   # when it arrives and the page switches from the logo panel to the picture;

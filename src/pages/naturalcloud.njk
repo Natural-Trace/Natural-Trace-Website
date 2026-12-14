@@ -30,6 +30,14 @@ permalink: /naturalcloud/
         </ul>
         <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem">
           <a href="{{ naturalcloud.final_cta.primary_url }}" class="btn btn-primary" style="cursor:pointer">{{ naturalcloud.final_cta.primary }}</a>
+          {#- The product's own site, as a second button. Only rendered when the
+              address is set in the panel, so an empty field never leaves a dead
+              button. Outline rather than solid so the assessment stays the one
+              primary action. New tab because it is a different site; noopener
+              so that site cannot reach back into this tab. #}
+          {%- if naturalcloud.hero.site_url %}
+          <a href="{{ naturalcloud.hero.site_url }}" class="btn btn-outline-dark" target="_blank" rel="noopener">{{ naturalcloud.hero.site_label or "Visit NaturalCloud" }}</a>
+          {%- endif %}
         </div>
       </div>
       {# The video if there is one, then a photograph, then the logo panel.
