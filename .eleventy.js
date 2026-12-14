@@ -51,6 +51,7 @@ module.exports = function(eleventyConfig) {
     css: assetVersion("src/assets/css/styles.css"),
     js: assetVersion("src/assets/js/main.js"),
     themes: assetVersion("src/assets/css/themes.css"),
+    xmas: assetVersion("src/assets/js/xmas.js"),
   });
 
   // Date filter for templates

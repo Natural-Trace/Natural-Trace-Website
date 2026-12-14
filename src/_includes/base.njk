@@ -253,6 +253,11 @@ for(var i=0;i<T.length;i++){var s=T[i].s,e=T[i].e;
 </script>
 {%- endif %}
 <script src="/assets/js/main.js?v={{ assetVersions.js }}"></script>
+{%- if themes.enabled %}
+{# Falling snow and the sleigh. Returns at once unless the Christmas theme is
+   on, so every other day it costs one small cached request. #}
+<script src="/assets/js/xmas.js?v={{ assetVersions.xmas }}"></script>
+{%- endif %}
 {# The Netlify Identity widget used to load here, on every page of the site, to
    catch an invite link and bounce the visitor to /admin. It went with
    git-gateway on 7 Aug 2026. Editors now sign in with GitHub at /admin itself,

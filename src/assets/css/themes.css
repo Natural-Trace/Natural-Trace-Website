@@ -224,8 +224,14 @@ html[data-theme="sg"] .faq-page-hero p{color:rgba(255,255,255,.82)}
    apart, and a pine green sits closer to a brand built on sage and gold
    without collapsing into it: #0E2A1B is far darker and cooler than --sage.
 
-   No Santa, no reindeer, no wordmark from anyone else. Snowflakes only, which
-   nobody owns. */
+   Santa, the sleigh and falling snow were added on 14 Dec 2026, reversing the
+   August "snowflakes only, nothing moves" rule at the owner's request. What
+   kept the reasons behind that rule intact is below and in xmas.js: the Santa
+   is drawn for this site, a public-domain figure with no Coca-Cola styling and
+   no red-nosed lead reindeer (Rudolph is a protected character), and all of
+   the motion can be paused, starts paused for anyone who has asked their
+   system for reduced motion, and keeps to the free band under the navigation
+   so it never crosses a line of text. Still no wordmark from anyone else. */
 
 html[data-theme="xmas"] .theme-ribbon[data-theme-for="xmas"]{
   /* #0E2A1B against white is 16.9:1 */
@@ -249,8 +255,9 @@ html[data-theme="xmas"] .hero.hero-lab{
 
 /* Snow. Capped at .34 alpha for exactly the reason the starfield is: on a
    phone the hero copy runs the full width, a flake lands inside a line of
-   text, and the audit measures the brightest pixel in each line box. Nothing
-   here moves; falling snow would be motion a visitor cannot stop. */
+   text, and the audit measures the brightest pixel in each line box. This is
+   the no-JavaScript fallback; xmas.js replaces it with falling snow under the
+   same cap. */
 html[data-theme="xmas"] .hero.hero-lab::after{
   content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
   background-image:
@@ -268,8 +275,113 @@ html[data-theme="xmas"] .hero.hero-lab::after{
     radial-gradient(2px   2px   at 35% 84%, rgba(255,255,255,.26),transparent 62%);
 }
 
-html[data-theme="xmas"] .hero-tag{background:linear-gradient(180deg,rgba(24,72,46,.13),var(--offwhite) 78%)}
-html[data-theme="xmas"] .hero-detect{background:linear-gradient(180deg,rgba(24,72,46,.13),var(--offwhite) 78%)}
-html[data-theme="xmas"] .hero-cloud{background:linear-gradient(180deg,rgba(24,72,46,.15),var(--offwhite) 78%)}
+/* Every page's top section, not a list of them.
+
+   Until 14 Dec this was three rules, one per solution page, and the industry
+   pages, the Insights tag pages, the scan page, the 404, every article and
+   every plain page (about, careers, contact...) got the strip and nothing
+   else. A list goes stale the moment someone adds a page, which is exactly
+   what happened when the industry pages arrived in September. So the rule
+   names the position, the first section in <main>, and the three pages whose
+   top is already dark are excluded and handled below.
+
+   Stepped, and the step is measured. A flat 22% read properly green, but the
+   audit failed it 75 times: the muted grey section labels (#565c6b) and the
+   teal back-links (#3b666b) fell to 3.7-4.4:1. So the strong pine sits in the
+   band under the navigation, where the sleigh flies and there is no text, and
+   is down to 11% by 9rem, where the first line starts. That is below the 13%
+   the solution pages always carried and passed on. !important because careers and team
+   set background:var(--offwhite) in a style attribute, which beats any
+   selector otherwise. */
+html[data-theme="xmas"] main > section:first-of-type:not(.hero-lab):not(.faq-page-hero):not(.compat-section){
+  /* The fade ends at a fixed depth, not a percentage. At 80% of the section
+     an article page, whose first section is the whole article, stayed tinted
+     for thousands of pixels. */
+  background:linear-gradient(180deg,rgba(24,72,46,.26) 0,rgba(24,72,46,.11) 9rem,var(--offwhite) 26rem) !important;
+  /* Sage as text is 4.68:1 on plain off-white (brand-standard.md) and any
+     green under it pushes it below 4.5: the audit caught the article byline,
+     the back links, body links and the active careers tab at 4.1-4.4. The
+     brand already has the answer, --sage-ink, the text partner of sage.
+     Scoped to this section so the rest of the page is unchanged. */
+  --sage:var(--sage-ink);
+}
 /* #0E2A1B against white is 16.9:1 */
 html[data-theme="xmas"] .faq-page-hero{background:#0E2A1B}
+/* The quiz opens on --dark. Same pine as the FAQ, so the dark tops match. */
+html[data-theme="xmas"] main > section.compat-section:first-of-type{background:#0E2A1B}
+
+
+/* ---------- Christmas: navy becomes pine, everywhere -------------------- */
+/* Asked for on 14 Dec 2026: no navy anywhere on a Christmas day, footer
+   included. Navy on this site is two tokens, --dark #1A1E2E and --charcoal
+   #20242F, behind the footer, the cookie banner, the mobile menu, How It
+   Works, Why We Exist, the quiz and every dark section on the solution pages.
+   Redefining the tokens moves all of them at once, and anything added later
+   that uses them follows without a rule here.
+
+   This breaks the "a theme does not touch body text" rule at the top of this
+   file, knowingly: --dark is also the heading colour. Pine #0E2A1B is still
+   near-black, 14.8:1 on white against navy's 16.6:1, so headings shift hue
+   and stay far above any threshold. --text (#2C3345, body copy) is slate, not
+   navy, and is left alone.
+
+   Charcoal stays a step apart from dark, as it is in the normal palette, and
+   no lighter than navy charcoal was, so the .62-white card copy that was
+   measured against #20242F does not lose contrast. */
+html[data-theme="xmas"]{--dark:#0E2A1B;--charcoal:#0F2A1C}
+
+/* The three places styles.css writes navy as a literal rather than a token. */
+html[data-theme="xmas"] .howitworks.howitworks-photo{
+  background-image:linear-gradient(rgba(15,42,28,.74),rgba(15,42,28,.74)),var(--why-bg);
+}
+html[data-theme="xmas"] .scan-label{background:rgba(14,42,27,.78)}
+html[data-theme="xmas"] .challenge-media::after{
+  background:linear-gradient(180deg,rgba(14,42,27,0) 45%,rgba(14,42,27,.55) 100%);
+}
+/* And the faint ones: hairlines, a shadow and the scan page's copy, all navy at
+   some alpha. Same alpha in pine; pine is the darker of the two, so the scan
+   copy gains contrast rather than losing it. */
+html[data-theme="xmas"] .solution-photo{border-color:rgba(14,42,27,.08)}
+html[data-theme="xmas"] .vp-card .vp-block.is-value{border-top-color:rgba(14,42,27,.1)}
+html[data-theme="xmas"] .page-scan main{box-shadow:0 0 50px rgba(14,42,27,.09)}
+html[data-theme="xmas"] .scan-answer p{color:rgba(14,42,27,.75)}
+html[data-theme="xmas"] .scan-identical li{color:rgba(14,42,27,.8)}
+html[data-theme="xmas"] .btn-outline-dark{border-color:rgba(14,42,27,.22)}
+/* The step numbers are gold at .55 alpha, measured against navy. Pine behind
+   a translucent card composites lighter (#183324) and they fell to 2.94:1
+   where large text needs 3. At .72 they measure about 4:1. */
+html[data-theme="xmas"] .how-step-num{color:rgba(191,176,96,.72)}
+
+
+/* ---------- Christmas: snow and sleigh ---------------------------------- */
+/* Built by src/assets/js/xmas.js, which adds .xmas-top to the section and puts
+   .xmas-sky inside it. Without JavaScript none of this exists and the static
+   snow above is what shows. */
+html[data-theme="xmas"] .xmas-top{position:relative;overflow:hidden}
+/* The sky sits under the content. The home hero's content is already z-index
+   2 over its own scrim; every other top section gets its container lifted to
+   match. */
+.xmas-sky{position:absolute;inset:0;z-index:1;pointer-events:none}
+.xmas-sky canvas{position:absolute;inset:0;width:100%;height:100%}
+html[data-theme="xmas"] .xmas-top > .container{position:relative;z-index:2}
+/* Live snow replaces the painted snow rather than doubling it. */
+html.xmas-live[data-theme="xmas"] .hero.hero-lab::after{display:none}
+
+.xmas-sleigh{position:absolute;left:0;top:0;width:var(--sleigh-w,220px);height:auto;will-change:transform}
+/* On a dark top the sleigh is pale; on a pale top it is pine. It never sits
+   behind text (xmas.js places it in the band under the navigation, or leaves
+   it out), so these are chosen to be seen, not measured against copy. */
+.xmas-top.is-dark .xmas-sleigh{color:rgba(255,255,255,.62)}
+.xmas-top:not(.is-dark) .xmas-sleigh{color:rgba(23,72,45,.42)}
+
+/* Pause control. WCAG 2.2.2: anything that moves for more than five seconds
+   needs a way to stop it. Small, in the corner, and a real button. */
+.xmas-toggle{
+  position:absolute;right:1rem;bottom:1rem;z-index:3;
+  font:600 .74rem/1 'Montserrat',sans-serif;letter-spacing:.02em;
+  padding:.5rem .8rem;border-radius:999px;cursor:pointer;
+  background:#fff;color:#0E2A1B;border:1px solid rgba(14,42,27,.28);
+}
+.xmas-top.is-dark .xmas-toggle{background:rgba(14,42,27,.55);color:#fff;border-color:rgba(255,255,255,.5)}
+.xmas-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{.xmas-sky,.xmas-toggle{display:none !important}}
